@@ -14,6 +14,9 @@ module "cloudtrail" {
   enable_logging                = true
   s3_bucket_name                = module.cloudtrail_s3_bucket.bucket_id
 
+  # The trail needs the bucket policy, which is created by the bucket module.
+  depends_on = [module.cloudtrail_s3_bucket]
+
   event_selector = [
     {
       read_write_type           = "All"
