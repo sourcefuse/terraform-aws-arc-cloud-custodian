@@ -2,7 +2,7 @@
 ## defaults / versions / providers
 ###########################################
 terraform {
-  required_version = "~> 1.3"
+  required_version = ">= 1.17.0"
 
   #   backend "s3" {
   #     region         = "us-east-1"
@@ -15,22 +15,17 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 4.0"
+      version = "~> 6.0"
     }
 
     null = {
       source  = "hashicorp/null"
-      version = ">= 2.0"
-    }
-
-    random = {
-      source  = "hashicorp/random"
-      version = ">= 2.0"
+      version = "~> 3.3"
     }
 
     local = {
       source  = "hashicorp/local"
-      version = ">= 2.0"
+      version = "~> 2.9"
     }
   }
 }
